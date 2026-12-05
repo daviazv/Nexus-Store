@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/mongodb';
 import { verifyAdminToken } from '@/lib/auth';
 import type { DashboardStats } from '@/types';
+import { demoCatalog, listDemoOrders, previewDemoEnabled } from '@/lib/preview-demo';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,21 @@ export async function GET(request: Request) {
         { error: '🚫 Não autorizado - Token inválido ou expirado' },
         { status: 401 }
       );
+    }
+
+    if (previewDemoEnabled) {
+      const { products } = demoCatalog();
+      const orders = listDemoOrders();
+      const stats: DashboardStats = {
+        totalRevenue: orders.filter(o => o.status === 'completed').reduce((sum, o) => sum + o.totalAmount, 0),
+        totalOrders: orders.length,
+        totalProducts: products.length,
+        totalCustomers: new Set(orders.map(o => o.customerEmail)).size,
+        completedOrders: orders.filter(o => o.status === 'completed').length,
+        pendingOrders: orders.filter(o => o.status === 'pending').length,
+        lowStockProducts: products.filter(p => p.stock < 1).length,
+      };
+      return NextResponse.json(stats);
     }
 
     const db = await getDatabase();

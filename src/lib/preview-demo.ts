@@ -40,6 +40,7 @@ export function createDemoOrder(customerName: string, customerEmail: string, qua
 }
 
 export const getDemoOrder = (txid: string) => orders().get(txid);
+export const listDemoOrders = () => Array.from(orders().values());
 export const completeDemoOrder = (txid: string, token: string) => {
   const order = orders().get(txid);
   if (!order || order.accessToken !== token) return false;

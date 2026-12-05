@@ -28,6 +28,7 @@ import {
 import type { DashboardStats, Product, Category, Order, Customer } from '@/types';
 
 export default function AdminPage() {
+  const isPreviewDemo = process.env.NEXT_PUBLIC_PREVIEW_DEMO_MODE === '1';
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -304,8 +305,7 @@ export default function AdminPage() {
 
             <div className="mt-6 pt-6 border-t border-white/10">
               <p className="text-xs text-gray-500 text-center">
-                Acesso restrito a administradores autorizados<br />
-                Sai daqui seu merda
+                Acesso restrito a administradores autorizados
               </p>
             </div>
           </div>
@@ -378,6 +378,11 @@ export default function AdminPage() {
       </div>
 
       <div className="container mx-auto px-4 py-8">
+        {isPreviewDemo && (
+          <div className="mb-6 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-4 text-sm text-amber-100">
+            Prévia de demonstração: os produtos e pedidos exibidos são fictícios. O cadastro e a edição precisam de um banco de dados configurado.
+          </div>
+        )}
         {activeTab === 'dashboard' && stats && (
           <div className="space-y-8 animate-fade-in">
             <div>

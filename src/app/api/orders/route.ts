@@ -3,6 +3,7 @@ import { getDatabase } from '@/lib/mongodb';
 import { verifyAdminToken } from '@/lib/auth';
 import type { OrderDocument } from '@/types';
 import { censorName } from '@/lib/utils';
+import { listDemoOrders, previewDemoEnabled } from '@/lib/preview-demo';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +18,14 @@ export async function GET(request: Request) {
         { error: '🚫 Não autorizado' },
         { status: 401 }
       );
+    }
+
+    if (previewDemoEnabled) {
+      return NextResponse.json(listDemoOrders().map(o => ({
+        _id: o.txid, orderId: o.orderId, customerName: o.customerName,
+        customerEmail: o.customerEmail, items: o.items, totalAmount: o.totalAmount,
+        status: o.status, paymentMethod: 'pix', createdAt: new Date(), updatedAt: new Date(),
+      })));
     }
 
     const { searchParams } = new URL(request.url);

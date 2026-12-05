@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { getDatabase } from '@/lib/mongodb';
 import { verifyAdminToken } from '@/lib/auth';
 import type { CustomerDocument } from '@/types';
+import { listDemoOrders, previewDemoEnabled } from '@/lib/preview-demo';
 
 export const dynamic = 'force-dynamic';
 
@@ -16,6 +17,20 @@ export async function GET(request: Request) {
         { error: '🚫 Não autorizado' },
         { status: 401 }
       );
+    }
+
+    if (previewDemoEnabled) {
+      const customers = new Map<string, { _id: string; name: string; email: string; orders: number; totalSpent: number; createdAt: Date }>();
+      for (const order of listDemoOrders()) {
+        const customer = customers.get(order.customerEmail) || {
+          _id: order.customerEmail, name: order.customerName, email: order.customerEmail,
+          orders: 0, totalSpent: 0, createdAt: new Date(),
+        };
+        customer.orders++;
+        if (order.status === 'completed') customer.totalSpent += order.totalAmount;
+        customers.set(order.customerEmail, customer);
+      }
+      return NextResponse.json([...customers.values()]);
     }
 
     const { searchParams } = new URL(request.url);
