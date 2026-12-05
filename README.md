@@ -1,10 +1,18 @@
 # Nexus Store
 
-Loja de produtos digitais feita com Next.js, TypeScript e MongoDB. O catálogo, as categorias e os pedidos usam dados configurados no painel administrativo. O visual foi reconstruído a partir das páginas e capturas da [loja de referência](https://nexusstorekkkkkkk.sharpify.online/).
+Fiz uma loja open source de produtos digitais onde você navega pelo catálogo, coloca itens no carrinho e compra por PIX. Pelo painel dá para cadastrar produtos e categorias e acompanhar os pedidos. Também tem atendimento por tickets e um assistente de IA opcional para responder dúvidas.
+
+O projeto usa Next.js, TypeScript e MongoDB. O visual foi reconstruído a partir das páginas e capturas da [loja de referência](https://nexusstorekkkkkkk.sharpify.online/).
 
 **[Ver as capturas](#capturas-de-tela)**
 
 > As capturas mostram uma prévia temporária com produtos fictícios identificados como **DEMO**. Nela, a aprovação do pedido foi simulada sem gerar cobrança. O catálogo de produção começa vazio e deve ser preenchido pelo painel.
+
+## Créditos e plataformas usadas
+
+- **[ZPay](https://zpaysolution.com/)** — sistema de pagamentos via PIX.
+- **[Kafox](https://kafox.dev/)** — IA usada no assistente virtual de atendimento.
+- **[CodeNexus](https://discord.gg/codenexus)** — comunidade de desenvolvedores que organiza o evento.
 
 ## Capturas de tela
 
