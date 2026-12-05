@@ -2,9 +2,9 @@
 
 Loja de produtos digitais feita com Next.js, TypeScript e MongoDB. O catálogo, as categorias e os pedidos usam dados configurados no painel administrativo. O visual foi reconstruído a partir das páginas e capturas da [loja de referência](https://nexusstorekkkkkkk.sharpify.online/).
 
-**[Abrir a prévia de demonstração](https://99eb814c5d848191973c0bb9aefe9f41--3000--preview.chatgpt.site/)** · **[Ver as capturas](#capturas-de-tela)**
+**[Ver as capturas](#capturas-de-tela)**
 
-> A prévia do ChatGPT é temporária e acessível ao dono do ambiente. Ela contém produtos fictícios identificados como **DEMO** e permite simular a aprovação de um pedido sem gerar cobrança. O catálogo de produção começa vazio e deve ser preenchido pelo painel.
+> As capturas mostram uma prévia temporária com produtos fictícios identificados como **DEMO**. Nela, a aprovação do pedido foi simulada sem gerar cobrança. O catálogo de produção começa vazio e deve ser preenchido pelo painel.
 
 ## Capturas de tela
 
